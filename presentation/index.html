@@ -383,7 +383,14 @@ themeToggle.<span class="api">addEventListener</span>(<span class="ev">"click"</
 
   <h3>4단계. 남은 목록을 하나씩 카드로 바꿈 → <b>map</b> + <b>createCard</b></h3>
   <pre>filtered.<span class="api">map</span>(<span class="fn">createCard</span>)      <span class="cm">// 목록 하나하나를 createCard 방법대로 카드 HTML로 (바꾸기: 개수 그대로, 모양 바뀜)</span></pre>
-  <p class="why">👉 map이 저장소 <b>하나</b>를 createCard에 넘겨요. 그 저장소 객체에는 칸이 아주 많은데(name, language, fork, id, owner …), 카드에는 몇 개만 필요해요.</p>
+  <pre><span class="cm">// map이 없다면: createCard는 카드 1장만 만드니까 직접 여러 번 불러야 함</span>
+<span class="fn">createCard</span>(portfolio)         <span class="cm">// → 카드 1장</span>
+<span class="fn">createCard</span>(dev-workstation)   <span class="cm">// → 카드 1장</span>
+<span class="fn">createCard</span>(python)            <span class="cm">// → 카드 1장</span>
+
+<span class="cm">// map이 있으면: 목록 개수만큼 createCard를 대신 반복 (1개면 1번, 10개면 10번)</span>
+filtered.<span class="api">map</span>(<span class="fn">createCard</span>)</pre>
+  <p class="why">👉 <b>createCard = 카드 1장 만드는 법 / map = 그걸 저장소 개수만큼 반복</b></p>
 
   <h3>5단계. createCard 안에서 카드에 필요한 칸만 꺼냄 → 다시 <b>구조분해</b> → 카드 HTML</h3>
   <pre>const <span class="fn">createCard</span> = (repo) => {
@@ -400,7 +407,7 @@ themeToggle.<span class="api">addEventListener</span>(<span class="ev">"click"</
   </div>
 
 
-  <div class="say">🗣️ "GitHub에서 받은 저장소 목록은 <b>state.projects의 items 칸</b>에 들어 있습니다. renderProjects는 먼저 <b>구조분해</b>로 state.projects에서 <b>status와 items를 꺼내고</b>, items 목록에서 <b>filter로 고른 언어의 저장소만 남깁니다.</b> 남은 목록은 <b>map으로 하나씩 createCard에 넘기는데</b>, createCard 안에서 다시 <b>구조분해로 이름, 설명, 언어처럼 카드에 필요한 칸만 꺼내</b> 카드 HTML을 만듭니다. 마지막에 <b>innerHTML</b>로 빈 카드 자리에 넣으면 카드가 보입니다. filter와 map은 <b>목록</b>을 다루고, 구조분해는 <b>객체 하나</b>에서 칸을 꺼낸다는 점이 다릅니다."</div>
+  <div class="say">🗣️ "<b>filter</b>로 보여줄 저장소만 고르고, <b>map</b>이 고른 저장소 개수만큼 <b>createCard를 반복</b>해서 카드를 만듭니다. <b>createCard는 카드 한 장을 만드는 함수</b>입니다. 만든 카드는 <b>innerHTML</b>로 빈 카드 자리에 넣습니다."</div>
 </section>
 
 <section id="s34">
